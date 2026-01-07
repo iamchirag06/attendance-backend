@@ -6,8 +6,10 @@ import com.attendance.backend.entity.Subject;
 import com.attendance.backend.service.SubjectService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import java.util.stream.Collectors;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/subjects")
@@ -49,4 +51,13 @@ public class SubjectController {
         subjectService.deleteSubject(id);
     }
 
+    @GetMapping("/{id}/logs")
+    public List<AttendanceLog> getSubjectLogs(@PathVariable Long id) {
+        Subject subject = subjectService.getSubjectById(id); // We'll add this helper in Service next
+
+        // Return logs sorted by date (Newest date at the top)
+        return subject.getLogs().stream()
+                .sorted((a, b) -> b.getDate().compareTo(a.getDate()))
+                .collect(Collectors.toList());
+    }
 }

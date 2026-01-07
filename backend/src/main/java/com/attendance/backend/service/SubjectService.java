@@ -119,4 +119,10 @@ public class SubjectService {
             subjectRepository.save(subject);
         }
     }
+
+    // History Record
+    public Subject getSubjectById(Long id) {
+        return subjectRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Subject not found"));
+    }
 }
