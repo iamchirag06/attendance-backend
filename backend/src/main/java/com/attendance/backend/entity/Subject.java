@@ -26,5 +26,7 @@ public class Subject {
     @JsonIgnore // Prevents infinite loop when converting to JSON
     private List<AttendanceLog> logs;
 
+    @Column(name = "user_email")
+    private String userEmail;
 
 }
