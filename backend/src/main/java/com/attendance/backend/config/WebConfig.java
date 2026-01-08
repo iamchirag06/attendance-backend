@@ -13,10 +13,11 @@ public class WebConfig {
         return new WebMvcConfigurer() {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
-                registry.addMapping("/**") // Allow all endpoints
-                        .allowedOrigins("*") // ⚠️ SECURITY NOTE: Ideally, change "*" to your Vercel URL later (e.g. "https://chirag-attendance.vercel.app")
-                        .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
-                        .allowedHeaders("*");
+                registry.addMapping("/**") // Apply to all endpoints
+                        .allowedOrigins("*") // Allow all origins (Render/Vercel)
+                        .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS") // Allow these methods
+                        .allowedHeaders("*") // Allow ALL headers (This fixes the X-User-Email issue)
+                        .allowCredentials(false); // Since we use "*" for origins, credentials must be false
             }
         };
     }

@@ -20,4 +20,7 @@ public class AttendanceLog {
     private LocalDate date;
 
     private String status; // "PRESENT", "ABSENT", or "CANCELLED"
+
+    @Column(name = "user_email")
+    private String userEmail;
 }
