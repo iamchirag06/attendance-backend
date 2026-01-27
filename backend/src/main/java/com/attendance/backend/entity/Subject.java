@@ -18,7 +18,7 @@ public class Subject {
     private String name;
 
     @Column(name = "target_attendance")
-    private double targetAttendance; // e.g., 75.0
+    private Double targetAttendance; // e.g., 75.0
 
     // One subject has many daily logs
 //    @OneToMany(mappedBy = "subject", cascade = CascadeType.ALL)
